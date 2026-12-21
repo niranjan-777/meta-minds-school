@@ -486,9 +486,11 @@ a:hover {
   margin-bottom: 18px;
 }
 .school-hero .hero-text h1 span {
+  color: var(--school-navy);
+  display: inline;
+}
+.school-hero .hero-text h1 span[data-home="heroTitleHighlight2"] {
   color: var(--school-coral);
-  position: relative;
-  display: inline-block;
 }
 .school-hero .hero-text h1 span.sky-accent {
   color: var(--school-sky-dark);
@@ -706,16 +708,22 @@ a:hover {
   line-height: 1.24;
   color: var(--school-navy);
 }
+.ab_area .g-5 > * {
+  --bs-gutter-y: 2rem;
+}
+.ab_img {
+  margin-bottom: 0;
+}
 .ab_content ul li {
   color: var(--school-navy);
   font-weight: 700;
-  line-height: 1.6;
-  margin-bottom: 12px;
+  line-height: 1.55;
+  margin-bottom: 14px;
   display: flex;
   align-items: flex-start;
-  gap: 10px;
+  gap: 12px;
 }
-.ab_content ul li span {
+.ab_content ul li span.ti-check {
   background: var(--school-mint-soft);
   color: var(--school-mint-dark);
   width: 28px;
@@ -727,8 +735,34 @@ a:hover {
   font-size: 13px;
   font-weight: 900;
   margin-right: 0;
-  margin-top: 2px;
+  margin-top: 1px;
   flex-shrink: 0;
+}
+.ab_content ul li span[data-home] {
+  color: var(--school-navy);
+  background: transparent;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  display: inline;
+  margin-right: 0;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.55;
+}
+@media (max-width: 991px) {
+  .ab_img {
+    margin-bottom: 0 !important;
+  }
+}
+@media (max-width: 767px) {
+  .ab_area .ab_content h2 {
+    font-size: 30px;
+    line-height: 1.25;
+  }
+  .section-padding {
+    padding: 52px 0;
+  }
 }
 .home_ps2 {
   border-radius: 20px;
