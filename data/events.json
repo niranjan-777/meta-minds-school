@@ -1,0 +1,35 @@
+[
+  {
+    "title": "Storybook Dress-Up & Young Speakers Celebration",
+    "date": "2027-01-24",
+    "time": "9:30 AM – 12:00 PM",
+    "category": "Reading Week",
+    "location": "Meta Minds Reading Corner & Stage",
+    "coverImage": "assets/img/school/class-5.jpg",
+    "summary": "Students dress as their favorite storybook character and share short poems, rhymes, and cheerful mini-speeches on stage.",
+    "body": "Storybook Dress-Up Day helps even the shyest beginners build smiling stage confidence! Pre-primary students enjoy group action rhymes while Classes 1 to 5 present short stories, book reviews, and expressive poetry.\n\nSimple homemade costumes are encouraged and celebrated.",
+    "id": "2027-01-24-storybook-dress-up"
+  },
+  {
+    "title": "Sprout-a-Seed Morning With LKG to 5th Families",
+    "date": "2027-01-10",
+    "time": "9:00 AM – 11:30 AM",
+    "category": "Science & Nature",
+    "location": "Meta Minds School Garden",
+    "coverImage": "assets/img/school/why-choose.jpg",
+    "summary": "Parents and children team up to paint clay pots, plant marigold seeds, and discover how sunshine and water help little sprouts grow.",
+    "body": "Our older 4th and 5th Class students act as Garden Buddies, helping our little LKG and UKG learners scoop soil and count seeds. Each child takes home a labeled clay pot to care for with their family.\n\nPlease bring a sun hat and water bottle!",
+    "id": "2027-01-10-sprout-a-seed-morning"
+  },
+  {
+    "title": "Little Artists Rainbow Painting & Origami Fair",
+    "date": "2026-12-28",
+    "time": "10:00 AM – 12:30 PM",
+    "category": "Art & Craft",
+    "location": "Meta Minds Sunny Courtyard",
+    "coverImage": "assets/img/school/class-2.jpg",
+    "summary": "Our young creators from LKG to 5th Class showcase watercolor paintings, paper boats, and joyful handmade crafts for parents.",
+    "body": "Every child at Meta Minds Elementary will display two favorite artworks created during our winter art mornings. Families are invited to stroll the sunny courtyard, cheer on our little artists, and join a quick parent-child origami corner!\n\nRefreshments and drinking water will be available at the campus shade tent.",
+    "id": "2026-12-28-little-artists-fair"
+  }
+]

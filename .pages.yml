@@ -1,0 +1,164 @@
+# Pages CMS configuration for Meta Minds Elementary School
+# ONLY GitHub repository collaborators with write access (your 2 developers)
+# can sign in at https://app.pagescms.org and make changes.
+# Visitors and school teachers cannot log in or edit anything.
+
+media:
+  input: uploads
+  output: uploads
+
+content:
+  - name: events
+    label: School Events
+    type: collection
+    path: content/events
+    format: json
+    filename: "{fields.date}-{primary}.json"
+    view:
+      primary: title
+      fields: [title, date, category, location]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Event Title
+        type: string
+        required: true
+      - name: date
+        label: Event Date
+        type: date
+        required: true
+      - name: time
+        label: Event Time
+        type: string
+        description: "Example: 9:30 AM – 12:00 PM"
+      - name: category
+        label: Category
+        type: select
+        default: School Event
+        options:
+          values:
+            - Art & Craft
+            - Science & Nature
+            - Reading Week
+            - Sports Day
+            - Celebration
+            - School Event
+      - name: location
+        label: Venue / Location
+        type: string
+        default: Meta Minds Campus
+      - name: coverImage
+        label: Event Cover Photo
+        type: image
+        description: Upload a JPG, PNG, or WEBP photo for this event card
+      - name: summary
+        label: Short Summary
+        type: text
+        required: true
+        description: Shown on the homepage and Events listing card
+      - name: body
+        label: Full Event Story
+        type: text
+        description: Full details shown on the event page (use blank lines between paragraphs)
+
+  - name: gallery
+    label: Photo Gallery
+    type: collection
+    path: content/gallery
+    format: json
+    filename: "{fields.date}-{primary}.json"
+    view:
+      primary: title
+      fields: [title, album, date]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Photo Title
+        type: string
+        required: true
+      - name: album
+        label: Album
+        type: select
+        default: Events
+        options:
+          values:
+            - Events
+            - Classrooms
+            - Art & Craft
+            - Sports & Play
+            - Campus
+      - name: date
+        label: Photo Date
+        type: date
+        required: true
+      - name: imageUrl
+        label: Photo File
+        type: image
+        required: true
+        description: Upload a JPG, PNG, or WEBP photo
+      - name: caption
+        label: Short Caption
+        type: text
+
+  - name: settings
+    label: School Info & Map
+    type: file
+    path: data/site-settings.json
+    fields:
+      - name: schoolName
+        label: Short School Name
+        type: string
+        required: true
+      - name: fullName
+        label: Full School Name
+        type: string
+        required: true
+      - name: tagline
+        label: Tagline
+        type: string
+      - name: admissionsBadge
+        label: Admissions Badge
+        type: string
+      - name: announcement
+        label: Topbar Announcement
+        type: string
+      - name: phone1
+        label: Primary Phone
+        type: string
+      - name: phone2
+        label: Secondary Phone (Optional)
+        type: string
+      - name: email
+        label: School Email
+        type: string
+      - name: addressLine1
+        label: Address Line 1
+        type: string
+      - name: addressLine2
+        label: Address Line 2
+        type: string
+      - name: mapQuery
+        label: Google Map Pin (Coordinates or Address)
+        type: string
+        required: true
+      - name: mapShareUrl
+        label: Google Maps Share Link
+        type: string
+        required: true
+      - name: mapZoom
+        label: Map Zoom (5–20)
+        type: number
+        default: 16
+      - name: lkgTimings
+        label: LKG & UKG Timings
+        type: string
+      - name: primaryTimings
+        label: 1st–5th Class Timings
+        type: string
+      - name: officeTimings
+        label: Admissions Office Timings
+        type: string

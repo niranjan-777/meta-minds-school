@@ -1,0 +1,50 @@
+[
+  {
+    "title": "Outdoor Garden Learning",
+    "album": "Sports & Play",
+    "date": "2026-12-15",
+    "imageUrl": "assets/img/school/why-choose.jpg",
+    "caption": "Watering sprouts, sketching flowers, and reading under shady trees.",
+    "id": "2026-12-15-garden-learning"
+  },
+  {
+    "title": "Hands-On Science Discovery",
+    "album": "Events",
+    "date": "2026-12-12",
+    "imageUrl": "assets/img/school/class-3.jpg",
+    "caption": "Seedlings, globes, magnifying glasses, and big curious questions.",
+    "id": "2026-12-12-science-discovery"
+  },
+  {
+    "title": "Rainbow Painting & Origami",
+    "album": "Art & Craft",
+    "date": "2026-12-08",
+    "imageUrl": "assets/img/school/class-2.jpg",
+    "caption": "Creativity shines in our weekly painting and craft periods.",
+    "id": "2026-12-08-rainbow-painting"
+  },
+  {
+    "title": "Warm Interactive Classroom",
+    "album": "Classrooms",
+    "date": "2026-12-05",
+    "imageUrl": "assets/img/school/about-classroom.jpg",
+    "caption": "Small 18–20 student rooms where every child gets personal attention.",
+    "id": "2026-12-05-interactive-classroom"
+  },
+  {
+    "title": "LKG & UKG Play Corner",
+    "album": "Classrooms",
+    "date": "2026-12-03",
+    "imageUrl": "assets/img/school/class-lkg-ukg.jpg",
+    "caption": "Storybooks, giant wooden blocks, and joyful early-years learning.",
+    "id": "2026-12-03-lkg-ukg-corner"
+  },
+  {
+    "title": "Our Sunny School Campus",
+    "album": "Campus",
+    "date": "2026-12-01",
+    "imageUrl": "assets/img/school/campus-tour.jpg",
+    "caption": "Safe gated entrance, green lawn, and colorful playground at Meta Minds.",
+    "id": "2026-12-01-sunny-campus"
+  }
+]
