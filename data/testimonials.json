@@ -1,0 +1,29 @@
+[
+  {
+    "order": 1,
+    "initials": "DR",
+    "color": "coral",
+    "parentName": "Divya & Ramesh K.",
+    "childInfo": "Parents of Aanya (UKG)",
+    "quote": "Our daughter joined LKG quite shy, and within two weeks she was waking up early excited to see her teacher! Because classes are small, every child gets real warmth and attention.",
+    "id": "01-divya-ramesh"
+  },
+  {
+    "order": 2,
+    "initials": "SV",
+    "color": "sky",
+    "parentName": "Sneha & Vikram P.",
+    "childInfo": "Parents of Rohan (Class 2)",
+    "quote": "Moving to a smaller elementary school was the best choice we made. Our son loves the science garden and art days, and his reading confidence jumped in Class 2!",
+    "id": "02-sneha-vikram"
+  },
+  {
+    "order": 3,
+    "initials": "KN",
+    "color": "yellow",
+    "parentName": "Kavitha Nair",
+    "childInfo": "Parent of Ishaan (Class 5)",
+    "quote": "Safe campus, caring van staff, and wonderful communication from the Principal. Our son is graduating Class 5 confident, kind, and genuinely proud of learning.",
+    "id": "03-kavitha-nair"
+  }
+]

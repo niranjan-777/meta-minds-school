@@ -1,7 +1,8 @@
 /* ==========================================================================
-   Meta Minds Elementary School — Dynamic Content & Easy Customization
-   Auto-loads data/site-settings.json, data/events.json, and data/gallery.json
-   so the 2 authorized staff admins can update the entire website without code!
+   Meta Minds Elementary School — Dynamic Content Powered by GitHub + Pages CMS
+   Loads data/site-settings.json, data/home.json, data/classes.json,
+   data/teachers.json, data/testimonials.json, data/events.json, and
+   data/gallery.json so ONLY the 2 GitHub developers can edit everything!
    ========================================================================== */
 (function () {
   'use strict';
@@ -24,51 +25,6 @@
     primaryTimings: '8:45 AM – 3:00 PM',
     officeTimings: 'Mon–Sat, 8:30 AM – 4:00 PM'
   };
-
-  var DEFAULT_EVENTS = [
-    {
-      id: 'evt-art-fair',
-      title: 'Little Artists Rainbow Painting & Origami Fair',
-      date: '2026-12-28',
-      time: '10:00 AM – 12:30 PM',
-      location: 'Meta Minds Sunny Courtyard',
-      category: 'Art & Craft',
-      summary: 'Our young creators from LKG to 5th Class showcase watercolor paintings, paper boats, and joyful handmade crafts for parents.',
-      body: 'Every child at Meta Minds Elementary will display two favorite artworks created during our winter art mornings. Families are invited to stroll the sunny courtyard and join a quick parent-child origami corner!',
-      coverImage: 'assets/img/school/class-2.jpg'
-    },
-    {
-      id: 'evt-sprout-day',
-      title: 'Sprout-a-Seed Morning With LKG to 5th Families',
-      date: '2027-01-10',
-      time: '9:00 AM – 11:30 AM',
-      location: 'Meta Minds School Garden',
-      category: 'Science & Nature',
-      summary: 'Parents and children team up to paint clay pots, plant marigold seeds, and learn how sunshine and water help little sprouts grow.',
-      body: 'Our 4th and 5th Class students act as Garden Buddies, helping our little LKG and UKG learners scoop soil and count seeds. Each child takes home a painted pot to care for!',
-      coverImage: 'assets/img/school/why-choose.jpg'
-    },
-    {
-      id: 'evt-reading-week',
-      title: 'Storybook Dress-Up & Young Speakers Celebration',
-      date: '2027-01-24',
-      time: '9:30 AM – 12:00 PM',
-      location: 'Meta Minds Reading Corner & Stage',
-      category: 'Reading Week',
-      summary: 'Students dress as their favorite storybook character and share short poems, rhymes, and cheerful mini-speeches on stage.',
-      body: 'Storybook Dress-Up Day helps even shy beginners build smiling stage confidence! Pre-primary students enjoy group action rhymes while Classes 1 to 5 present short stories and poems.',
-      coverImage: 'assets/img/school/class-5.jpg'
-    }
-  ];
-
-  var DEFAULT_GALLERY = [
-    { id: 'pho-campus', title: 'Our Sunny School Campus', album: 'Campus', date: '2026-12-01', caption: 'Safe gated entrance, green lawn, and colorful playground at Meta Minds.', imageUrl: 'assets/img/school/campus-tour.jpg' },
-    { id: 'pho-lkg-ukg', title: 'LKG & UKG Play Corner', album: 'Classrooms', date: '2026-12-03', caption: 'Storybooks, giant wooden blocks, and joyful early-years learning.', imageUrl: 'assets/img/school/class-lkg-ukg.jpg' },
-    { id: 'pho-classroom', title: 'Warm Interactive Classroom', album: 'Classrooms', date: '2026-12-05', caption: 'Small 18–20 student rooms where every child gets personal attention.', imageUrl: 'assets/img/school/about-classroom.jpg' },
-    { id: 'pho-art', title: 'Rainbow Painting & Origami', album: 'Art & Craft', date: '2026-12-08', caption: 'Creativity shines in our weekly painting and craft periods.', imageUrl: 'assets/img/school/class-2.jpg' },
-    { id: 'pho-science', title: 'Hands-On Science Discovery', album: 'Events', date: '2026-12-12', caption: 'Seedlings, globes, magnifying glasses, and big curious questions.', imageUrl: 'assets/img/school/class-3.jpg' },
-    { id: 'pho-garden', title: 'Outdoor Garden Learning', album: 'Sports & Play', date: '2026-12-15', caption: 'Watering sprouts, sketching flowers, and reading under shady trees.', imageUrl: 'assets/img/school/why-choose.jpg' }
-  ];
 
   function esc(str) {
     return String(str == null ? '' : str)
@@ -118,9 +74,7 @@
 
     document.querySelectorAll('[data-setting]').forEach(function (el) {
       var key = el.getAttribute('data-setting');
-      if (s[key] != null && s[key] !== '') {
-        el.textContent = s[key];
-      }
+      if (s[key] != null && s[key] !== '') el.textContent = s[key];
     });
     document.querySelectorAll('[data-setting-tel]').forEach(function (el) {
       if (s.phone1) {
@@ -134,6 +88,237 @@
         el.textContent = s.email;
       }
     });
+  }
+
+  function applyHomeData(home) {
+    if (!home || typeof home !== 'object') return;
+    document.querySelectorAll('[data-home]').forEach(function (el) {
+      var key = el.getAttribute('data-home');
+      if (home[key] != null && home[key] !== '') el.textContent = home[key];
+    });
+    document.querySelectorAll('[data-home-img]').forEach(function (el) {
+      var key = el.getAttribute('data-home-img');
+      if (home[key]) el.setAttribute('src', safeImgUrl(home[key]));
+    });
+    document.querySelectorAll('[data-home-bg]').forEach(function (el) {
+      var key = el.getAttribute('data-home-bg');
+      if (home[key]) el.style.backgroundImage = 'url("' + safeImgUrl(home[key]) + '")';
+    });
+  }
+
+  function bindGradeFilterBar(bar, container) {
+    if (!bar || !container) return;
+    var buttons = bar.querySelectorAll('.grade-filter-btn');
+    buttons.forEach(function (btn) {
+      if (btn.getAttribute('data-bound') === '1') return;
+      btn.setAttribute('data-bound', '1');
+      btn.addEventListener('click', function () {
+        var filter = btn.getAttribute('data-filter');
+        buttons.forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        container.querySelectorAll('[data-grade-group]').forEach(function (card) {
+          var group = card.getAttribute('data-grade-group') || '';
+          card.style.display = (filter === 'all' || group.indexOf(filter) !== -1) ? '' : 'none';
+        });
+      });
+    });
+  }
+
+  function classBadgeClass(color) {
+    if (color === 'mint') return ' class="badge-mint"';
+    if (color === 'sky') return ' class="badge-sky"';
+    if (color === 'coral') return ' class="badge-coral"';
+    return '';
+  }
+
+  function renderClasses(list) {
+    if (!Array.isArray(list) || !list.length) return;
+    var html = list.map(function (c) {
+      var id = encodeURIComponent(c.id || '');
+      return (
+        '<div class="col-lg-4 col-md-6 col-sm-12" data-grade-group="' + esc(c.group || 'preprimary') + '">' +
+          '<div class="single_course">' +
+            '<div class="single_c_img">' +
+              '<a href="course_details.html#' + id + '"><img src="' + esc(safeImgUrl(c.image)) + '" class="img-fluid" alt="' + esc(c.title) + '"></a>' +
+              '<span' + classBadgeClass(c.badgeColor) + '>' + esc(c.badge || '') + '</span>' +
+            '</div>' +
+            '<div class="course-card-body">' +
+              '<div class="age-pill"><i class="fa-solid fa-child-reaching me-1"></i> ' + esc(c.age || '') + '</div>' +
+              '<h4><a href="course_details.html#' + id + '">' + esc(c.title || '') + '</a></h4>' +
+              '<p class="card-desc">' + esc(c.desc || '') + '</p>' +
+              '<div class="course-meta">' +
+                (c.timing ? '<span><i class="fa-regular fa-clock"></i> ' + esc(c.timing) + '</span>' : '') +
+                (c.ratio ? '<span><i class="fa-solid fa-users"></i> ' + esc(c.ratio) + '</span>' : '') +
+              '</div>' +
+            '</div>' +
+            '<div class="price">' +
+              '<span>' + esc(c.fee || '') + '</span>' +
+              '<a href="course_details.html#' + id + '">Explore <i class="fa-solid fa-arrow-right"></i></a>' +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      );
+    }).join('');
+
+    ['homeClassGrid', 'allClassesGrid'].forEach(function (gridId) {
+      var grid = document.getElementById(gridId);
+      if (grid) {
+        grid.innerHTML = html;
+        var bar = document.querySelector('.grade-filter-bar[data-target="' + gridId + '"]');
+        bindGradeFilterBar(bar, grid);
+      }
+    });
+
+    // Update footer / curriculum class summaries if present
+    var detailsList = document.getElementById('classSubjectsList');
+    if (detailsList) {
+      detailsList.innerHTML = list.map(function (c) {
+        return (
+          '<div class="col-md-6 mb-3" id="' + esc(c.id || '') + '">' +
+            '<div class="p-3 bg-white rounded-4 border" style="border-color:#E5EDF7 !important;height:100%;">' +
+              '<div class="d-flex align-items-center justify-content-between mb-1">' +
+                '<strong style="font-family:\'Fredoka\',sans-serif;font-size:18px;color:#1E2D5B;">' + esc(c.title) + '</strong>' +
+                '<span class="event-date-pill">' + esc(c.age || '') + '</span>' +
+              '</div>' +
+              '<p style="font-size:14px;margin-bottom:6px;">' + esc(c.desc || '') + '</p>' +
+              (c.subjects ? '<small style="color:#2563EB;font-weight:700;"><i class="fa-solid fa-book-open me-1"></i>' + esc(c.subjects) + '</small>' : '') +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+    }
+  }
+
+  function teacherCardHtml(t, colClass) {
+    var href = 'ins_details.html?id=' + encodeURIComponent(t.id || '');
+    return (
+      '<div class="' + colClass + '">' +
+        '<div class="our-team leader-card">' +
+          '<div class="row align-items-center g-3">' +
+            '<div class="col-sm-5">' +
+              '<div class="team-content">' +
+                '<a href="' + href + '"><img src="' + esc(safeImgUrl(t.photo)) + '" alt="' + esc(t.name) + '"></a>' +
+              '</div>' +
+            '</div>' +
+            '<div class="col-sm-7 text-start">' +
+              '<div class="team-prof">' +
+                '<h3>' + esc(t.name || '') + '</h3>' +
+                '<span>' + esc(t.role || '') + '</span>' +
+                '<p class="mt-2 mb-2" style="font-size:15px;line-height:1.55;">' + esc(t.shortBio || '') + '</p>' +
+              '</div>' +
+              '<div class="sth_det2">' +
+                (t.experience ? '<span class="ti-medall"> <u>' + esc(t.experience) + '</u></span>' : '') +
+                (t.qualification ? '<span class="ti-star"> <u>' + esc(t.qualification) + '</u></span>' : '') +
+              '</div>' +
+              '<a href="' + href + '" class="btn_outline mt-2" style="padding:7px 18px;font-size:14px;">View Profile <i class="fa-solid fa-arrow-right"></i></a>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  function renderTeachers(list) {
+    if (!Array.isArray(list) || !list.length) return;
+    var colClass = list.length === 1 ? 'col-lg-8 mx-auto' : 'col-lg-6 col-md-12';
+    var html = list.map(function (t) { return teacherCardHtml(t, colClass); }).join('');
+
+    ['homeTeachersGrid', 'teachersPageGrid'].forEach(function (gridId) {
+      var grid = document.getElementById(gridId);
+      if (grid) grid.innerHTML = html;
+    });
+
+    var profileWrap = document.getElementById('teacherProfileWrap');
+    if (profileWrap) {
+      var params = new URLSearchParams(window.location.search);
+      var id = params.get('id');
+      var teacher = (id && list.find(function (t) { return t.id === id; }))
+        || list.find(function (t) { return t.isPrincipal; })
+        || list[0];
+
+      var paras = String(teacher.fullMessage || teacher.shortBio || '').split(/\n+/).filter(Boolean).map(function (p) {
+        return '<p>' + esc(p) + '</p>';
+      }).join('');
+
+      var otherLinks = list.length > 1
+        ? '<div class="mt-4 pt-3" style="border-top:2px dashed #E5EDF7;"><strong class="me-2" style="color:#1E2D5B;">Meet Our Teachers:</strong>' +
+          list.map(function (t) {
+            var activeStyle = t.id === teacher.id ? 'background:#1E2D5B;color:#fff;border-color:#1E2D5B;' : '';
+            return '<a href="ins_details.html?id=' + encodeURIComponent(t.id) + '" class="btn_outline me-2 mt-2" style="padding:6px 16px;font-size:13.5px;' + activeStyle + '">' + esc(t.name) + '</a>';
+          }).join('') +
+          '</div>'
+        : '';
+
+      profileWrap.innerHTML =
+        '<div class="single_agent" style="border-radius:30px;border:2px solid #E5EDF7;">' +
+          '<div class="row align-items-center g-4">' +
+            '<div class="col-lg-4 text-center">' +
+              '<img src="' + esc(safeImgUrl(teacher.photo)) + '" class="img-fluid" alt="' + esc(teacher.name) + '" style="border-radius:26px;border:5px solid #FFF8DF;box-shadow:0 12px 28px rgba(30,45,91,0.12);max-width:300px;width:100%;aspect-ratio:1/1;object-fit:cover;">' +
+            '</div>' +
+            '<div class="col-lg-8">' +
+              '<div class="single_agent_content">' +
+                '<span class="section-badge"><i class="fa-solid fa-quote-left"></i> ' + (teacher.isPrincipal ? 'Principal\'s Message' : 'Teacher Profile') + '</span>' +
+                '<h4 style="margin-top:8px;">' + esc(teacher.name) + '</h4>' +
+                '<h5>' + esc(teacher.role || '') + (teacher.qualification ? ' &bull; ' + esc(teacher.qualification) : '') + (teacher.experience ? ' &bull; ' + esc(teacher.experience) : '') + '</h5>' +
+                paras +
+                '<ul>' +
+                  (teacher.favoriteActivity ? '<li><i class="fa-solid fa-star"></i> <strong>Favorite Activity:</strong> ' + esc(teacher.favoriteActivity) + '</li>' : '') +
+                  (teacher.email ? '<li><i class="fa-solid fa-envelope"></i> <a href="mailto:' + esc(teacher.email) + '">' + esc(teacher.email) + '</a></li>' : '') +
+                  (teacher.phone ? '<li><i class="fa-solid fa-phone"></i> <a href="tel:' + esc(teacher.phone.replace(/\s+/g, '')) + '">' + esc(teacher.phone) + '</a></li>' : '') +
+                '</ul>' +
+                '<div class="mt-3">' +
+                  '<a href="contact.html" class="btn_one me-2">Schedule a Visit</a>' +
+                  '<a href="instructor.html" class="btn_outline">All Teachers</a>' +
+                '</div>' +
+                otherLinks +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+    }
+  }
+
+  function renderTestimonials(list) {
+    var slider = document.getElementById('testimonial-slider');
+    if (!slider || !Array.isArray(list) || !list.length) return;
+    var colorMap = { coral: 'sc_one', sky: 'sc_two', yellow: 'sc_three', mint: 'sc_four' };
+    var html = list.map(function (item) {
+      var cls = colorMap[item.color] || 'sc_one';
+      var initials = item.initials || String(item.parentName || 'P').slice(0, 2).toUpperCase();
+      return (
+        '<div class="testimonial">' +
+          '<div class="testimonial_content">' +
+            '<i class="ti-star"></i><i class="ti-star"></i><i class="ti-star"></i><i class="ti-star"></i><i class="ti-star"></i>' +
+            '<p>&ldquo;' + esc(item.quote || '') + '&rdquo;</p>' +
+          '</div>' +
+          '<div class="testi_pic_title">' +
+            '<div class="parent-initials ' + cls + '">' + esc(initials) + '</div>' +
+            '<div><h4>' + esc(item.parentName || '') + '</h4><p>' + esc(item.childInfo || '') + '</p></div>' +
+          '</div>' +
+        '</div>'
+      );
+    }).join('');
+
+    if (window.jQuery && jQuery(slider).data('owlCarousel')) {
+      try {
+        jQuery(slider).data('owlCarousel').destroy();
+      } catch (e) { /* ignore */ }
+    }
+    slider.innerHTML = html;
+    if (window.jQuery && jQuery.fn.owlCarousel) {
+      jQuery(slider).owlCarousel({
+        items: 1,
+        itemsDesktop: [1000, 1],
+        itemsDesktopSmall: [980, 1],
+        itemsTablet: [768, 1],
+        itemsMobile: [650, 1],
+        pagination: true,
+        navigation: true,
+        navigationText: ['', ''],
+        slideSpeed: 1000,
+        autoPlay: false
+      });
+    }
   }
 
   function eventCardHtml(ev) {
@@ -154,13 +339,10 @@
     );
   }
 
-  function renderEvents(events) {
-    var list = Array.isArray(events) && events.length ? events : DEFAULT_EVENTS;
-
+  function renderEvents(list) {
+    if (!Array.isArray(list) || !list.length) return;
     var homeGrid = document.getElementById('homeEventsGrid');
-    if (homeGrid) {
-      homeGrid.innerHTML = list.slice(0, 3).map(eventCardHtml).join('');
-    }
+    if (homeGrid) homeGrid.innerHTML = list.slice(0, 3).map(eventCardHtml).join('');
 
     var pageGrid = document.getElementById('eventsPageGrid');
     if (pageGrid) {
@@ -257,9 +439,7 @@
         '</div>';
       document.body.appendChild(modal);
       modal.addEventListener('click', function (e) {
-        if (e.target === modal || e.target.classList.contains('school-lightbox-close')) {
-          modal.classList.remove('open');
-        }
+        if (e.target === modal || e.target.classList.contains('school-lightbox-close')) modal.classList.remove('open');
       });
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') modal.classList.remove('open');
@@ -280,13 +460,10 @@
     });
   }
 
-  function renderGallery(items) {
-    var list = Array.isArray(items) && items.length ? items : DEFAULT_GALLERY;
-
+  function renderGallery(list) {
+    if (!Array.isArray(list) || !list.length) return;
     var homeGallery = document.getElementById('homeGalleryGrid');
-    if (homeGallery) {
-      homeGallery.innerHTML = list.slice(0, 6).map(galleryTileHtml).join('');
-    }
+    if (homeGallery) homeGallery.innerHTML = list.slice(0, 6).map(galleryTileHtml).join('');
 
     var pageGallery = document.getElementById('galleryPageGrid');
     if (pageGallery) {
@@ -313,27 +490,36 @@
         });
       }
     }
-
     if (homeGallery || pageGallery) bindLightbox();
+  }
+
+  function fetchJson(path) {
+    return fetch(path, { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; });
   }
 
   function loadDynamicSiteData() {
     if (window.location.protocol === 'file:') {
       applySettings(DEFAULT_SETTINGS);
-      renderEvents(DEFAULT_EVENTS);
-      renderGallery(DEFAULT_GALLERY);
       return;
     }
-
-    // Pure static data files compiled from Pages CMS content/ folders via GitHub Actions
     Promise.all([
-      fetch('data/site-settings.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : DEFAULT_SETTINGS; }).catch(function () { return DEFAULT_SETTINGS; }),
-      fetch('data/events.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : DEFAULT_EVENTS; }).catch(function () { return DEFAULT_EVENTS; }),
-      fetch('data/gallery.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : DEFAULT_GALLERY; }).catch(function () { return DEFAULT_GALLERY; })
+      fetchJson('data/site-settings.json'),
+      fetchJson('data/home.json'),
+      fetchJson('data/classes.json'),
+      fetchJson('data/teachers.json'),
+      fetchJson('data/testimonials.json'),
+      fetchJson('data/events.json'),
+      fetchJson('data/gallery.json')
     ]).then(function (res) {
       applySettings(res[0]);
-      renderEvents(res[1]);
-      renderGallery(res[2]);
+      applyHomeData(res[1]);
+      renderClasses(res[2]);
+      renderTeachers(res[3]);
+      renderTestimonials(res[4]);
+      renderEvents(res[5]);
+      renderGallery(res[6]);
     });
   }
 
@@ -341,20 +527,7 @@
     document.querySelectorAll('.grade-filter-bar[data-target]').forEach(function (bar) {
       var targetId = bar.getAttribute('data-target');
       var container = targetId ? document.getElementById(targetId) : null;
-      if (!container) return;
-      var buttons = bar.querySelectorAll('.grade-filter-btn');
-      var cards = container.querySelectorAll('[data-grade-group]');
-      buttons.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var filter = btn.getAttribute('data-filter');
-          buttons.forEach(function (b) { b.classList.remove('active'); });
-          btn.classList.add('active');
-          cards.forEach(function (card) {
-            var group = card.getAttribute('data-grade-group') || '';
-            card.style.display = (filter === 'all' || group.indexOf(filter) !== -1) ? '' : 'none';
-          });
-        });
-      });
+      bindGradeFilterBar(bar, container);
     });
   }
 
@@ -404,7 +577,6 @@
     if (!form) return;
     form.addEventListener('submit', function (e) {
       var action = form.getAttribute('action') || '';
-      // If hosted on GitHub Pages (static) with default mailto/empty action, compose an email cleanly
       if (action === '' || action.indexOf('contact.php') !== -1 || action.indexOf('mailto:') === 0) {
         e.preventDefault();
         var name = (form.querySelector('[name="name"]') || {}).value || '';
@@ -428,13 +600,10 @@
   }
 
   function initMobileHamPlacement() {
-    // Move the mobile menu hamburger inside #navigation so it always aligns with the logo
     setTimeout(function () {
       var ham = document.getElementById('sm_menu_ham');
       var nav = document.getElementById('navigation');
-      if (ham && nav && ham.parentNode !== nav) {
-        nav.appendChild(ham);
-      }
+      if (ham && nav && ham.parentNode !== nav) nav.appendChild(ham);
     }, 100);
   }
 

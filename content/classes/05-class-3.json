@@ -1,0 +1,15 @@
+{
+  "order": 5,
+  "id": "class-3",
+  "group": "upper",
+  "badge": "Class 3",
+  "badgeColor": "mint",
+  "age": "Ages 7 – 8 Years",
+  "title": "3rd Class — Wonder Seekers",
+  "desc": "Curious science experiments, world maps, multiplication adventures, bilingual stories, and beginner computer skills.",
+  "image": "assets/img/school/class-3.jpg",
+  "timing": "8:45 AM – 3:00 PM",
+  "ratio": "Max 20 Kids",
+  "fee": "Sample: ₹3,800/mo",
+  "subjects": "English comprehension, Multiplication & division, Science demos, Social Studies, Computers"
+}

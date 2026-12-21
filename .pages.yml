@@ -1,13 +1,287 @@
 # Pages CMS configuration for Meta Minds Elementary School
 # ONLY GitHub repository collaborators with write access (your 2 developers)
-# can sign in at https://app.pagescms.org and make changes.
-# Visitors and school teachers cannot log in or edit anything.
+# can sign in at https://app.pagescms.org and edit anything.
+# School teachers and visitors cannot log in or change any content.
 
 media:
   input: uploads
   output: uploads
 
 content:
+  - name: home
+    label: Homepage & Photos
+    type: file
+    path: data/home.json
+    fields:
+      - name: logoImage
+        label: School Logo (SVG / PNG / JPG)
+        type: image
+      - name: heroImage
+        label: Homepage Hero Photo
+        type: image
+        required: true
+      - name: heroTitleLine1Prefix
+        label: Hero Line 1 (Dark text)
+        type: string
+      - name: heroTitleHighlight1
+        label: Hero Line 1 (Blue highlight)
+        type: string
+      - name: heroTitleLine2Prefix
+        label: Hero Line 2 (Dark text)
+        type: string
+      - name: heroTitleHighlight2
+        label: Hero Line 2 (Coral highlight)
+        type: string
+      - name: heroSubtitle
+        label: Hero Subtitle Text
+        type: text
+      - name: floatCard1Title
+        label: Hero Floating Badge 1 Title
+        type: string
+      - name: floatCard1Sub
+        label: Hero Floating Badge 1 Subtitle
+        type: string
+      - name: floatCard2Title
+        label: Hero Floating Badge 2 Title
+        type: string
+      - name: floatCard2Sub
+        label: Hero Floating Badge 2 Subtitle
+        type: string
+      - name: counter1Value
+        label: Counter 1 Number
+        type: string
+      - name: counter1Label
+        label: Counter 1 Label
+        type: string
+      - name: counter2Value
+        label: Counter 2 Number
+        type: string
+      - name: counter2Label
+        label: Counter 2 Label
+        type: string
+      - name: counter3Value
+        label: Counter 3 Number
+        type: string
+      - name: counter3Label
+        label: Counter 3 Label
+        type: string
+      - name: counter4Value
+        label: Counter 4 Number
+        type: string
+      - name: counter4Label
+        label: Counter 4 Label
+        type: string
+      - name: aboutImage
+        label: About Us Classroom Photo
+        type: image
+        required: true
+      - name: aboutHeading
+        label: About Us Heading
+        type: string
+      - name: aboutText
+        label: About Us Paragraph
+        type: text
+      - name: aboutBullet1
+        label: About Us Highlight 1
+        type: string
+      - name: aboutBullet2
+        label: About Us Highlight 2
+        type: string
+      - name: aboutBullet3
+        label: About Us Highlight 3
+        type: string
+      - name: campusImage
+        label: Campus Banner Photo
+        type: image
+        required: true
+      - name: campusBadge
+        label: Campus Banner Small Badge
+        type: string
+      - name: campusHeading
+        label: Campus Banner Heading
+        type: string
+      - name: campusText
+        label: Campus Banner Text
+        type: text
+      - name: testimonialsImage
+        label: Parent Testimonials Photo
+        type: image
+
+  - name: classes
+    label: Classes (LKG–5th)
+    type: collection
+    path: content/classes
+    format: json
+    filename: "{fields.order}-{fields.id}.json"
+    view:
+      primary: title
+      fields: [order, badge, title, timing, fee]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: order
+        label: Display Order (1 = LKG, 7 = 5th)
+        type: number
+        required: true
+      - name: id
+        label: Short ID (no spaces, e.g. lkg, class-1)
+        type: string
+        required: true
+      - name: group
+        label: Filter Group
+        type: select
+        default: preprimary
+        options:
+          values:
+            - preprimary
+            - lower
+            - upper
+      - name: badge
+        label: Badge Label (e.g. LKG, Class 1)
+        type: string
+        required: true
+      - name: badgeColor
+        label: Badge Color
+        type: select
+        default: yellow
+        options:
+          values:
+            - yellow
+            - mint
+            - sky
+            - coral
+      - name: age
+        label: Age Range
+        type: string
+      - name: title
+        label: Class Title
+        type: string
+        required: true
+      - name: image
+        label: Class Photo
+        type: image
+        required: true
+      - name: desc
+        label: Short Description
+        type: text
+        required: true
+      - name: timing
+        label: Class Timing
+        type: string
+      - name: ratio
+        label: Max Students / Ratio
+        type: string
+      - name: fee
+        label: Fee Label
+        type: string
+      - name: subjects
+        label: Key Subjects & Activities
+        type: text
+
+  - name: teachers
+    label: Teachers & Profiles
+    type: collection
+    path: content/teachers
+    format: json
+    filename: "{fields.order}-{fields.id}.json"
+    view:
+      primary: name
+      fields: [order, name, role, experience]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: order
+        label: Display Order (1 = first shown)
+        type: number
+        required: true
+      - name: id
+        label: Short ID (no spaces, e.g. ananya-rao)
+        type: string
+        required: true
+      - name: name
+        label: Teacher Full Name
+        type: string
+        required: true
+      - name: role
+        label: Role / Designation
+        type: string
+        required: true
+      - name: photo
+        label: Teacher Photo
+        type: image
+        required: true
+      - name: qualification
+        label: Qualification / Specialty
+        type: string
+      - name: experience
+        label: Experience (e.g. 10+ Yrs Exp)
+        type: string
+      - name: isPrincipal
+        label: Featured as Principal on Principal's Message page?
+        type: boolean
+        default: false
+      - name: favoriteActivity
+        label: Favorite Class Activity
+        type: string
+      - name: email
+        label: Contact Email (Optional)
+        type: string
+      - name: phone
+        label: Contact Phone (Optional)
+        type: string
+      - name: shortBio
+        label: Short Bio (shown on cards)
+        type: text
+        required: true
+      - name: fullMessage
+        label: Full Teacher Profile / Message
+        type: text
+
+  - name: testimonials
+    label: Parent Testimonials
+    type: collection
+    path: content/testimonials
+    format: json
+    filename: "{fields.order}-{primary}.json"
+    view:
+      primary: parentName
+      fields: [order, parentName, childInfo]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: order
+        label: Display Order
+        type: number
+        required: true
+      - name: parentName
+        label: Parent Name
+        type: string
+        required: true
+      - name: childInfo
+        label: Child / Class (e.g. Parents of Aanya, UKG)
+        type: string
+        required: true
+      - name: initials
+        label: Circle Initials (e.g. DR)
+        type: string
+      - name: color
+        label: Circle Color
+        type: select
+        default: coral
+        options:
+          values:
+            - coral
+            - sky
+            - yellow
+            - mint
+      - name: quote
+        label: Parent Quote
+        type: text
+        required: true
+
   - name: events
     label: School Events
     type: collection
@@ -52,16 +326,13 @@ content:
       - name: coverImage
         label: Event Cover Photo
         type: image
-        description: Upload a JPG, PNG, or WEBP photo for this event card
       - name: summary
         label: Short Summary
         type: text
         required: true
-        description: Shown on the homepage and Events listing card
       - name: body
         label: Full Event Story
         type: text
-        description: Full details shown on the event page (use blank lines between paragraphs)
 
   - name: gallery
     label: Photo Gallery
@@ -99,7 +370,6 @@ content:
         label: Photo File
         type: image
         required: true
-        description: Upload a JPG, PNG, or WEBP photo
       - name: caption
         label: Short Caption
         type: text

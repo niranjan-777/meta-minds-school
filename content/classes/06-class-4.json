@@ -1,0 +1,15 @@
+{
+  "order": 6,
+  "id": "class-4",
+  "group": "upper",
+  "badge": "Class 4",
+  "badgeColor": "sky",
+  "age": "Ages 8 – 9 Years",
+  "title": "4th Class — Young Builders",
+  "desc": "Project-based learning, fractions and geometry games, creative essays, team presentations, and outdoor sports.",
+  "image": "assets/img/school/class-4.jpg",
+  "timing": "8:45 AM – 3:00 PM",
+  "ratio": "Max 20 Kids",
+  "fee": "Sample: ₹4,000/mo",
+  "subjects": "Essays & grammar, Fractions & geometry, Science projects, Languages, Sports"
+}

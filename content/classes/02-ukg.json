@@ -1,0 +1,15 @@
+{
+  "order": 2,
+  "id": "ukg",
+  "group": "preprimary",
+  "badge": "UKG",
+  "badgeColor": "mint",
+  "age": "Ages 4 – 5 Years",
+  "title": "UKG — Bright Buds",
+  "desc": "Phonics sounds, early reading, playful number games, nature walks, and confidence building for 1st Class readiness.",
+  "image": "assets/img/school/about-classroom.jpg",
+  "timing": "9:00 AM – 12:30 PM",
+  "ratio": "Max 18 Kids",
+  "fee": "Sample: ₹3,000/mo",
+  "subjects": "Early reading, Number games, Rhymes & drama, Nature walks, Art & craft"
+}

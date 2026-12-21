@@ -1,0 +1,15 @@
+{
+  "order": 3,
+  "id": "class-1",
+  "group": "lower",
+  "badge": "Class 1",
+  "badgeColor": "sky",
+  "age": "Ages 5 – 6 Years",
+  "title": "1st Class — Story Readers",
+  "desc": "Strong foundations in English reading, everyday maths, environmental awareness, drawing, music, and friendly teamwork.",
+  "image": "assets/img/school/class-1.jpg",
+  "timing": "8:45 AM – 2:45 PM",
+  "ratio": "Max 20 Kids",
+  "fee": "Sample: ₹3,300/mo",
+  "subjects": "English reading, Second language, Everyday Maths, EVS, Drawing & Music"
+}

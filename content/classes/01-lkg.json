@@ -1,0 +1,15 @@
+{
+  "order": 1,
+  "id": "lkg",
+  "group": "preprimary",
+  "badge": "LKG",
+  "badgeColor": "yellow",
+  "age": "Ages 3 – 4 Years",
+  "title": "LKG — Little Explorers",
+  "desc": "Gentle, joyful first steps into school through songs, rhymes, finger painting, storytelling, and playful social skills.",
+  "image": "assets/img/school/class-lkg-ukg.jpg",
+  "timing": "9:00 AM – 12:30 PM",
+  "ratio": "Max 18 Kids",
+  "fee": "Sample: ₹2,800/mo",
+  "subjects": "Phonics songs, Picture stories, Colors & shapes, Finger painting, Motor play"
+}

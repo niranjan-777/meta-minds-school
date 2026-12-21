@@ -1,0 +1,15 @@
+{
+  "order": 7,
+  "id": "class-5",
+  "group": "upper",
+  "badge": "Class 5",
+  "badgeColor": "coral",
+  "age": "Ages 9 – 10 Years",
+  "title": "5th Class — Confident Leaders",
+  "desc": "Strong academic mastery, public speaking, coding & robotics basics, leadership clubs, and smooth middle-school prep.",
+  "image": "assets/img/school/class-5.jpg",
+  "timing": "8:45 AM – 3:00 PM",
+  "ratio": "Max 20 Kids",
+  "fee": "Sample: ₹4,200/mo",
+  "subjects": "Public speaking, Core Math mastery, Science lab, Computer basics, Leadership clubs"
+}

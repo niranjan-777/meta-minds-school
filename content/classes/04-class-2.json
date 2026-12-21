@@ -1,0 +1,15 @@
+{
+  "order": 4,
+  "id": "class-2",
+  "group": "lower",
+  "badge": "Class 2",
+  "badgeColor": "coral",
+  "age": "Ages 6 – 7 Years",
+  "title": "2nd Class — Creative Minds",
+  "desc": "Expressive writing, mental maths fun, hands-on craft projects, painting, yoga, and caring habits every day.",
+  "image": "assets/img/school/class-2.jpg",
+  "timing": "8:45 AM – 2:45 PM",
+  "ratio": "Max 20 Kids",
+  "fee": "Sample: ₹3,500/mo",
+  "subjects": "Creative writing, Mental Maths, Hands-on craft, EVS, Yoga & Games"
+}
