@@ -241,11 +241,14 @@
       }).join('');
 
       var otherLinks = list.length > 1
-        ? '<div class="mt-4 pt-3" style="border-top:2px dashed #E5EDF7;"><strong class="me-2" style="color:#1E2D5B;">Meet Our Teachers:</strong>' +
-          list.map(function (t) {
-            var activeStyle = t.id === teacher.id ? 'background:#1E2D5B;color:#fff;border-color:#1E2D5B;' : '';
-            return '<a href="ins_details.html?id=' + encodeURIComponent(t.id) + '" class="btn_outline me-2 mt-2" style="padding:6px 16px;font-size:13.5px;' + activeStyle + '">' + esc(t.name) + '</a>';
-          }).join('') +
+        ? '<div class="mt-4 pt-3" style="border-top:2px dashed #E5EDF7;">' +
+            '<div class="mb-2"><strong style="color:#1E2D5B;">Meet Our Teachers:</strong></div>' +
+            '<div class="d-flex flex-wrap gap-2">' +
+              list.map(function (t) {
+                var activeStyle = t.id === teacher.id ? 'background:#1E2D5B;color:#fff;border-color:#1E2D5B;' : '';
+                return '<a href="ins_details.html?id=' + encodeURIComponent(t.id) + '" class="btn_outline" style="padding:7px 16px;font-size:13.5px;box-shadow:none;' + activeStyle + '">' + esc(t.name) + '</a>';
+              }).join('') +
+            '</div>' +
           '</div>'
         : '';
 
@@ -266,9 +269,9 @@
                   (teacher.email ? '<li><i class="fa-solid fa-envelope"></i> <a href="mailto:' + esc(teacher.email) + '">' + esc(teacher.email) + '</a></li>' : '') +
                   (teacher.phone ? '<li><i class="fa-solid fa-phone"></i> <a href="tel:' + esc(teacher.phone.replace(/\s+/g, '')) + '">' + esc(teacher.phone) + '</a></li>' : '') +
                 '</ul>' +
-                '<div class="mt-3">' +
-                  '<a href="contact.html" class="btn_one me-2">Schedule a Visit</a>' +
-                  '<a href="instructor.html" class="btn_outline">All Teachers</a>' +
+                '<div class="d-flex flex-wrap gap-3 mt-4">' +
+                  '<a href="contact.html" class="btn_one"><i class="fa-solid fa-calendar-check"></i> Schedule a Visit</a>' +
+                  '<a href="instructor.html" class="btn_outline"><i class="fa-solid fa-users"></i> All Teachers</a>' +
                 '</div>' +
                 otherLinks +
               '</div>' +

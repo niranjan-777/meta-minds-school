@@ -1533,6 +1533,25 @@ a:hover {
   .map iframe { height: 320px; min-height: 320px; }
   .campus-banner-overlay h2 { font-size: 28px; }
   .video-area.school-campus-banner { padding: 110px 20px; }
+  .single_agent {
+    padding: 26px 20px !important;
+  }
+  .single_agent_content {
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+  .single_agent_content ul li {
+    line-height: 1.5 !important;
+    margin-bottom: 10px;
+    font-size: 15.5px !important;
+  }
+  .single_agent_content .btn_one,
+  .single_agent_content .btn_outline {
+    width: 100%;
+  }
+  .single_agent_content .mt-4 .d-flex .btn_outline {
+    width: auto;
+  }
 }
 
 /* ==========================================================================
